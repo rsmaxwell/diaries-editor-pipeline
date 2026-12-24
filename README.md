@@ -13,9 +13,9 @@ This repository contains the Jenkins pipeline that tests the Diaries Editor and 
 
 1. `prepare` (container `tools`): check out the parent with submodules into `project/` and run
    `scripts/prepare.sh` (version and build information).
-2. `test` (container `node`, `node:26-bookworm-slim`): `diaries-editor/scripts/test.sh` installs Chromium,
-   runs `npm ci`, then runs the whole Karma suite once headlessly with `karma-ci.conf.js`. The JUnit report
-   `diaries-editor/test-results/karma-results.xml` is recorded in Jenkins. A failing test fails the build here,
+2. `test` (container `node`, `node:26-bookworm-slim`): `diaries-editor/scripts/test.sh` runs `npm ci`,
+   then runs the whole Vitest suite once in Node with jsdom (no browser). The JUnit report
+   `diaries-editor/test-results/vitest-results.xml` is recorded in Jenkins. A failing test fails the build here,
    so no image is built or pushed.
 3. `image` (container `buildkitd`): `diaries-editor/scripts/image.sh` builds `scripts/files/Dockerfile`
    (`npm ci`, production `ng build`, nginx runtime) and pushes `0.0.9-build-<BUILD_ID>` and `integration`.

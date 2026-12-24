@@ -42,7 +42,7 @@ pipeline {
       steps {
         container('node') {
           dir('project/diaries-editor') {
-            echo 'run the Editor unit tests (Karma, headless Chromium)'
+            echo 'run the Editor unit tests (Vitest, Node + jsdom)'
             sh('bash ./scripts/test.sh')
           }
         }
