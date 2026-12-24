@@ -47,7 +47,7 @@ spec:
       name: gradle-data
 
   - name: node
-    image: node:20-bookworm-slim
+    image: node:26-bookworm-slim
     command:
       - cat
     tty: true
